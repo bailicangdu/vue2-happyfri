@@ -4,7 +4,10 @@
             <header class="your_scores"><span class="score_num">{{score}}</span><span class="fenshu">分！</span></header>
             <div class="result_tip">{{scoreTips}}</div>
         </div>
-        <div class="share_button" @click="showCover"></div>
+        <div class="button_container">
+            <span class="share_button" @click="showCover"></span>
+            <router-link to="/" class="restart_button"></router-link>
+        </div>
         <div class="share_code">
             <header class="share_header">关注葡萄之家，获取答案。</header>
             <img src="../../images/4-4.png" height="212" width="212" class="code_img"> 
@@ -28,7 +31,7 @@ export default {
             scoreTipsArr:['你说，是不是把知识都还给小学老师了？','还不错，但还需要继续加油哦！','不要嘚瑟还有进步的空间！','智商离爆表只差一步了！','你也太聪明啦，葡萄之家欢迎你！'],
         }
     },
-    computed: mapState(['answerid']),
+    computed: mapState(['answerid', 'allTime']),
 	created(){
         this.computedScore();
         this.getScoreTip();
@@ -47,10 +50,12 @@ export default {
         showCover: function (){
             this.showHide = !this.showHide;
         },
-        //根据分数显示提示
+        //根据分数、时间显示提示
         getScoreTip: function (){
           let index = Math.ceil(this.score/20)-1;
-          this.scoreTips = this.scoreTipsArr[index];
+          let scoreTips = this.scoreTipsArr[index];
+          let timeTips = " 您一共用时 " + this.allTime + " 秒";
+          this.scoreTips = scoreTips + timeTips;
         }
     },
 }
@@ -96,12 +101,22 @@ export default {
             text-align: center;
         }
     }
-    .share_button{
-        width: 6.025rem;
-        height: 2.4rem;
-        margin: 0.8rem auto 0;
-        background: url(../../images/4-3.png) no-repeat 0.4rem 0;
-        background-size: 5.825rem 100%;
+    .button_container{
+        text-align: center;
+        .share_button{
+            width: 6.025rem;
+            height: 2.4rem;
+            background: url(../../images/4-3.png) no-repeat 0.4rem 0;
+            background-size: 5.825rem 100%;
+            display: inline-block;
+        }
+        .restart_button{
+            width: 6.025rem;
+            height: 2.1rem;
+            background: url(../../images/4-5.png) no-repeat 0.4rem 0;
+            background-size: 5.825rem 100%;
+            display: inline-block;
+        }
     }
     .share_code{
         width: 5.3rem;
