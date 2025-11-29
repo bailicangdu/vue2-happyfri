@@ -54,8 +54,8 @@ export default {
   },
   methods: {
     goToItemBank() {
-      // 题库刷题功能，暂时跳转到首页
-      this.$router.push('/')
+      // 题库刷题功能，跳转到题库页面
+      this.$router.push('/question')
     },
     goToOnlinePractice() {
       // 在线练习功能，跳转到题目页面

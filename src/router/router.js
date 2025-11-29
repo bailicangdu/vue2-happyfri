@@ -15,5 +15,8 @@ export default [{
     }, {
         path: '/score',
         component: r => require.ensure([], () => r(require('../page/score')), 'score')
+    }, {
+        path: '/question',
+        component: r => require.ensure([], () => r(require('../page/question')), 'question')
     }]
 }]
