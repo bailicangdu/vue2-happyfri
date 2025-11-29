@@ -1,5 +1,7 @@
 <template>
   	<div>
+    	<!-- 返回开始页按钮 -->
+    	<div class="back_to_start" @click="goToStart">返回开始页</div>
     	<div class="your_scores_container">
             <header class="your_scores"><span class="score_num">{{score}}</span><span class="fenshu">分！</span></header>
             <div class="result_tip">{{scoreTips}}</div>
@@ -68,6 +70,10 @@ export default {
         document.body.style.backgroundImage = 'url(./static/img/4-1.jpg)';
     },
     methods: {
+        // 返回开始页
+        goToStart() {
+            this.$router.push('/')
+        },
         //计算分数
         computedScore(){
             this.answerid.forEach((item, index) => {
@@ -113,6 +119,18 @@ export default {
 </script>
 
 <style lang="less">
+    .back_to_start{
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        padding: 0.2rem 0.5rem;
+        background-color: rgba(255, 255, 255, 0.8);
+        border-radius: 0.5rem;
+        font-size: 0.45rem;
+        color: #333;
+        cursor: pointer;
+        z-index: 100;
+    }
     body{
         background-image: url(../../images/4-1.jpg);
         padding-top: 1.2rem;
