@@ -1,5 +1,6 @@
 <template>
   	<div>
+    	<button class="back_to_start" @click="backToStart">返回开始页</button>
     	<div class="your_scores_container">
             <header class="your_scores"><span class="score_num">{{score}}</span><span class="fenshu">分！</span></header>
             <div class="result_tip">{{scoreTips}}</div>
@@ -98,6 +99,10 @@ export default {
         //隐藏错题列表
         hideWrongQuestions(){
             this.showWrong = false;
+        },
+        //返回开始页
+        backToStart() {
+            this.$router.push('/start');
         }
     },
 }
@@ -105,6 +110,23 @@ export default {
 </script>
 
 <style lang="less">
+    .back_to_start {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(255, 255, 255, 0.8);
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.7rem;
+      color: #667eea;
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    .back_to_start:hover {
+      background: rgba(255, 255, 255, 1);
+    }
     body{
         background-image: url(../../images/4-1.jpg);
         padding-top: 1.2rem;
