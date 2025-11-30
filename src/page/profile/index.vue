@@ -232,22 +232,84 @@ export default {
   }
 }
 
-.logout_section {
+.settings_section {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.setting_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.5rem;
+  color: #666;
+}
+
+.setting_label {
+  margin-right: 0.3rem;
+}
+
+.study_tools {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.tool_list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tool_item {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  background-color: #42b983;
+  color: white;
+  text-decoration: none;
+  border-radius: 0.2rem;
+  font-size: 0.5rem;
   text-align: center;
 }
 
-.logout_btn {
-  width: 100%;
-  height: 1rem;
-  background-color: #F44336;
+.tool_item:hover {
+  background-color: #359469;
+}
+
+.logout_section {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.back_btn {
+  flex: 1;
+  padding: 0.3rem;
+  background-color: #42b983;
   color: white;
-  font-size: 0.55rem;
+  border: none;
   border-radius: 0.2rem;
+  font-size: 0.5rem;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  
-  &:hover {
-    background-color: #D32F2F;
-  }
+}
+
+.back_btn:hover {
+  background-color: #359469;
+}
+
+.logout_btn {
+  flex: 1;
+  padding: 0.3rem;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 0.2rem;
+  font-size: 0.5rem;
+  cursor: pointer;
+}
+
+.logout_btn:hover {
+  background-color: #c0392b;
 }
 </style>

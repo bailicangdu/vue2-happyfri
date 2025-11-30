@@ -1,5 +1,6 @@
 <template>
   	<div class="home_container">
+        <button @click="goToMain">返回主界面</button>
         <itemcontainer father-component="home"></itemcontainer>
     </div>
 </template>
@@ -12,6 +13,11 @@ export default {
   	components: {
   		itemcontainer
   	},
+    methods: {
+        goToMain() {
+            this.$router.push('/main');
+        }
+    },
     created(){
         
     }

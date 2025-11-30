@@ -66,16 +66,16 @@ export default {
       this.$router.push('/item')
     },
     goToFavorites() {
-      // 我的收藏功能，暂时跳转到首页
-      this.$router.push('/')
+      // 我的收藏功能，跳转到收藏夹页面
+      this.$router.push('/favorites')
     },
     goToRanking() {
       // 刷题排名功能，暂时跳转到首页
       this.$router.push('/')
     },
     goToWrongQuestions() {
-      // 错题本功能，暂时跳转到首页
-      this.$router.push('/')
+      // 错题本功能，跳转到错题本页面
+      this.$router.push('/wrongQuestions')
     },
     goToProfile() {
       // 个人中心功能，跳转到个人中心页面

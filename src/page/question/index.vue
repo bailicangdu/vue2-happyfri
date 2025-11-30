@@ -29,6 +29,10 @@
       </div>
       <div class="question-actions">
         <button @click="prevQuestion" :disabled="currentQuestionIndex === 0">上一题</button>
+        <button @click="toggleFavorite" :class="{ 'favorited': isFavorited }">
+          {{ isFavorited ? '已收藏' : '收藏' }}
+        </button>
+        <button @click="addToWrongQuestions">加入错题本</button>
         <button @click="showAnswer">显示解析</button>
         <button @click="nextQuestion" :disabled="currentQuestionIndex === currentSubject.questions.length - 1">下一题</button>
       </div>
@@ -52,18 +56,21 @@ export default {
           completed: 0,
           questions: [
             {
+              id: 1001,
               question: '函数 f(x) = sinx 在 x = 0 处的导数是多少？',
               options: ['0', '1', '-1', '不存在'],
               answer: 'B',
               explanation: '根据导数的定义，f\'(0) = lim(h→0) (sin h - sin 0)/h = lim(h→0) sin h / h = 1，所以答案是 B。'
             },
             {
+              id: 1002,
               question: '定积分 ∫₀^π sinx dx 的值是多少？',
               options: ['0', '1', '2', 'π'],
               answer: 'C',
               explanation: '∫ sinx dx 的原函数是 -cosx，所以 ∫₀^π sinx dx = -cosπ + cos0 = -(-1) + 1 = 2，答案是 C。'
             },
             {
+              id: 1003,
               question: '微分方程 y\' + y = 0 的通解是？',
               options: ['y = e^x', 'y = e^(-x)', 'y = C e^x', 'y = C e^(-x)'],
               answer: 'D',
@@ -77,18 +84,21 @@ export default {
           completed: 0,
           questions: [
             {
+              id: 2001,
               question: '矩阵 [[1, 2], [3, 4]] 的行列式的值是多少？',
               options: ['-2', '2', '10', '12'],
               answer: 'A',
               explanation: '行列式的值为 1*4 - 2*3 = 4 - 6 = -2，所以答案是 A。'
             },
             {
+              id: 2002,
               question: '向量组 α1 = (1, 0, 0), α2 = (0, 1, 0), α3 = (1, 1, 0) 的秩是多少？',
               options: ['1', '2', '3', '0'],
               answer: 'B',
               explanation: 'α3 = α1 + α2，所以向量组线性相关，秩为 2，答案是 B。'
             },
             {
+              id: 2003,
               question: '齐次线性方程组 Ax = 0 有非零解的充要条件是？',
               options: ['A 的行向量组线性无关', 'A 的列向量组线性无关', 'A 的行列式不为零', 'A 的秩小于未知数的个数'],
               answer: 'D',
@@ -102,18 +112,21 @@ export default {
           completed: 0,
           questions: [
             {
+              id: 3001,
               question: '掷一枚均匀硬币，正面朝上的概率是多少？',
               options: ['0', '1/2', '1/3', '1'],
               answer: 'B',
               explanation: '均匀硬币只有正反两面，所以正面朝上的概率是 1/2，答案是 B。'
             },
             {
+              id: 3002,
               question: '若事件 A 和 B 相互独立，且 P(A) = 0.4, P(B) = 0.5，则 P(A∪B) 是多少？',
               options: ['0.2', '0.7', '0.9', '1'],
               answer: 'B',
               explanation: 'P(A∪B) = P(A) + P(B) - P(A∩B) = 0.4 + 0.5 - 0.4*0.5 = 0.7，答案是 B。'
             },
             {
+              id: 3003,
               question: '正态分布 N(μ, σ²) 的期望和方差分别是？',
               options: ['μ, σ', 'μ, σ²', '0, 1', '1, 1'],
               answer: 'B',
@@ -124,7 +137,8 @@ export default {
       ],
       currentSubject: null,
       currentQuestionIndex: 0,
-      showingAnswer: false
+      showingAnswer: false,
+      userAnswer: null
     }
   },
   computed: {
@@ -133,6 +147,11 @@ export default {
         return this.currentSubject.questions[this.currentQuestionIndex]
       }
       return null
+    },
+    isFavorited() {
+      if (!this.currentQuestion) return false
+      const favorites = JSON.parse(localStorage.getItem('favorites') || '[]')
+      return favorites.some(item => item.id === this.currentQuestion.id)
     }
   },
   methods: {
@@ -140,29 +159,64 @@ export default {
       this.currentSubject = subject
       this.currentQuestionIndex = 0
       this.showingAnswer = false
+      this.userAnswer = null
     },
     backToSubjects() {
       this.currentSubject = null
       this.showingAnswer = false
+      this.userAnswer = null
     },
     prevQuestion() {
       if (this.currentQuestionIndex > 0) {
         this.currentQuestionIndex--
         this.showingAnswer = false
+        this.userAnswer = null
       }
     },
     nextQuestion() {
       if (this.currentQuestionIndex < this.currentSubject.questions.length - 1) {
         this.currentQuestionIndex++
         this.showingAnswer = false
+        this.userAnswer = null
       }
     },
     showAnswer() {
       this.showingAnswer = true
     },
     selectOption(index) {
-      // 这里可以添加选择答案的逻辑，比如记录用户选择
-      console.log('选择了选项：', String.fromCharCode(65 + index))
+      this.userAnswer = String.fromCharCode(65 + index)
+    },
+    toggleFavorite() {
+      let favorites = JSON.parse(localStorage.getItem('favorites') || '[]')
+      const questionIndex = favorites.findIndex(item => item.id === this.currentQuestion.id)
+      
+      if (questionIndex !== -1) {
+        // 取消收藏
+        favorites.splice(questionIndex, 1)
+        localStorage.setItem('favorites', JSON.stringify(favorites))
+        alert('已取消收藏')
+      } else {
+        // 添加收藏
+        favorites.push({ ...this.currentQuestion })
+        localStorage.setItem('favorites', JSON.stringify(favorites))
+        alert('收藏成功')
+      }
+    },
+    addToWrongQuestions() {
+      let wrongQuestions = JSON.parse(localStorage.getItem('wrongQuestions') || '[]')
+      const questionIndex = wrongQuestions.findIndex(item => item.id === this.currentQuestion.id)
+      
+      if (questionIndex !== -1) {
+        alert('该题目已在错题本中')
+      } else {
+        const wrongQuestion = {
+          ...this.currentQuestion,
+          userAnswer: this.userAnswer
+        }
+        wrongQuestions.push(wrongQuestion)
+        localStorage.setItem('wrongQuestions', JSON.stringify(wrongQuestions))
+        alert('已加入错题本')
+      }
     }
   }
 }
@@ -303,9 +357,11 @@ export default {
 
 .question-actions {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 10px;
   padding: 20px;
   border-top: 1px solid #dee2e6;
+  flex-wrap: wrap;
 }
 
 .question-actions button {
@@ -325,6 +381,14 @@ export default {
 .question-actions button:disabled {
   background-color: #6c757d;
   cursor: not-allowed;
+}
+
+.question-actions button.favorited {
+  background-color: #e74c3c;
+}
+
+.question-actions button.favorited:hover:not(:disabled) {
+  background-color: #c0392b;
 }
 
 .answer-section {
