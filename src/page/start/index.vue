@@ -38,6 +38,10 @@
         <div class="option_icon icon-wrong"></div>
         <span class="option_text">错题本</span>
       </div>
+      <div class="option_item" @click="goToProfile">
+        <div class="option_icon icon-profile"></div>
+        <span class="option_text">我的</span>
+      </div>
     </div>
   </div>
 </template>
@@ -72,6 +76,10 @@ export default {
     goToWrongQuestions() {
       // 错题本功能，暂时跳转到首页
       this.$router.push('/')
+    },
+    goToProfile() {
+      // 个人中心功能，跳转到个人中心页面
+      this.$router.push('/profile')
     }
   },
   created() {
@@ -170,6 +178,10 @@ export default {
 
 .icon-wrong {
   background-color: #F44336;
+}
+
+.icon-profile {
+  background-color: #607D8B;
 }
 
 .option_text {

@@ -5,6 +5,15 @@ export default [{
     component: App,
     children: [{
         path: '',
+        component: r => require.ensure([], () => r(require('../page/login')), 'login')
+    }, {
+        path: '/login',
+        component: r => require.ensure([], () => r(require('../page/login')), 'login')
+    }, {
+        path: '/register',
+        component: r => require.ensure([], () => r(require('../page/register')), 'register')
+    }, {
+        path: '/start',
         component: r => require.ensure([], () => r(require('../page/start')), 'start')
     }, {
         path: '/home',
@@ -18,5 +27,8 @@ export default [{
     }, {
         path: '/question',
         component: r => require.ensure([], () => r(require('../page/question')), 'question')
+    }, {
+        path: '/profile',
+        component: r => require.ensure([], () => r(require('../page/profile')), 'profile')
     }]
 }]
