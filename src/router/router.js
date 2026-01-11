@@ -5,6 +5,9 @@ export default [{
     component: App,
     children: [{
         path: '',
+        component: r => require.ensure([], () => r(require('../page/start')), 'start')
+    }, {
+        path: '/home',
         component: r => require.ensure([], () => r(require('../page/home')), 'home')
     }, {
         path: '/item',
